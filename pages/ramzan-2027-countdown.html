@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>रमज़ान 2027 काउंटडाउन | रोज़ा कब से है - दीनी दुआ</title>
+  <meta name="description" content="रमज़ान 2027 (पहला रोज़ा) का लाइव काउंटडाउन टाइमर, सेहरी व इफ़्तार दुआ और चाँद दिखने की जानकारी।">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="icon" type="image/png" href="../logo-mobile.png">
+  <style>
+    :root {
+      --bg: #0b1f1a;
+      --card: #12352b;
+      --gold: #fcd34d;
+      --text: #f5f5f5;
+      --muted: #cde3da;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b1f1a 0%, #0f5132 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(252, 211, 77, 0.25);
+    }
+    header a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .box {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(18, 53, 43, 0.92);
+      border: 1px solid rgba(252, 211, 77, 0.38);
+      border-radius: 18px;
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(252, 211, 77, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .cell {
+      background: #0b1f1a;
+      border: 1px solid rgba(252, 211, 77, 0.28);
+      border-radius: 12px;
+      padding: 16px 8px;
+    }
+    .cell span {
+      display: block;
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .cell small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .live-msg {
+      display: none;
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 18px 0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #0b1f1a; }
+    .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.35); color: #ffffff; }
+    .note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← दीनी दुआ होम</a>
+    <a href="ramadan-duas.html">रमज़ान दुआएं</a>
+  </header>
+
+  <main>
+    <section class="box">
+      <div class="badge">🌙 रमज़ान 2027 • DeeniDua.in</div>
+      <h1>रोज़ा आने में कितना वक़्त बाक़ी है?</h1>
+      <p class="sub">रमज़ान मुबारक 2027 (पहला रोज़ा) के लिए लाइव काउंटडाउन (IST)</p>
+
+      <div class="grid" id="countdownGrid">
+        <div class="cell"><span id="days">00</span><small>दिन</small></div>
+        <div class="cell"><span id="hours">00</span><small>घंटे</small></div>
+        <div class="cell"><span id="minutes">00</span><small>मिनट</small></div>
+        <div class="cell"><span id="seconds">00</span><small>सेकंड</small></div>
+      </div>
+
+      <p class="live-msg" id="liveMsg">🌙 रमज़ान मुबारक 2027! अल्लाह आपके सभी रोज़े और दुआएं क़ुबूल फ़रमाए।</p>
+
+      <div class="actions">
+        <a href="ramadan-duas.html" class="btn btn-gold">सेहरी व इफ़्तार दुआ</a>
+        <a href="../tools/zakat-calculator.html" class="btn btn-ghost">ज़कात कैलकुलेटर</a>
+      </div>
+
+      <p class="note">
+        * अंदाज़न शुरुआत: <strong>8 फ़रवरी 2027 (IST)</strong>। असली तारीख़ चाँद दिखने (moon sighting) पर निर्भर करेगी।
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // 8 February 2027 00:00:00 IST = UTC + 5h 30m
+    const targetUtc = Date.UTC(2027, 1, 7, 18, 30, 0);
+
+    function renderTimer() {
+      const diff = targetUtc - Date.now();
+      if (diff <= 0) {
+        document.getElementById("countdownGrid").style.display = "none";
+        document.getElementById("liveMsg").style.display = "block";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    renderTimer();
+    setInterval(renderTimer, 1000);
+  </script>
+</body>
+</html>
