@@ -212,27 +212,89 @@
   </main>
 
   <script>
-    // 8 February 2027 00:00:00 IST = UTC + 5h 30m
     const targetUtc = Date.UTC(2027, 1, 7, 18, 30, 0);
 
     function renderTimer() {
-      const diff = targetUtc - Date.now();
-      if (diff <= 0) {
-        document.getElementById("countdownGrid").style.display = "none";
-        document.getElementById("liveMsg").style.display = "block";
-        return;
-      }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
+      try {
+        const diff = targetUtc - Date.now();
+        const grid = document.getElementById("countdownGrid");
+        const msg = document.getElementById("liveMsg");
+        const dEl = document.getElementById("days");
+        const hEl = document.getElementById("hours");
+        const mEl = document.getElementById("minutes");
+        const sEl = document.getElementById("seconds");
+        if (!dEl || !hEl || !mEl || !sEl) return;
 
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+        if (diff <= 0) {
+          if (grid) grid.style.display = "none";
+          if (msg) msg.style.display = "block";
+          return;
+        }
+
+        dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      } catch (e) {}
     }
 
     function getShareUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set("ref", "share
+      return "https://www.deenidua.in/pages/ramzan-2027-countdown.html?ref=share";
+    }
+
+    function updateStatsUI(views, shares) {
+      const vEl = document.getElementById("viewCount");
+      const sEl = document.getElementById("shareCount");
+      if (vEl) vEl.textContent = Number(views || 0).toLocaleString("en-IN");
+      if (sEl) sEl.textContent = Number(shares || 0).toLocaleString("en-IN");
+    }
+
+    function initStats() {
+      let views = 1;
+      let shares = 0;
+      try {
+        views = (parseInt(localStorage.getItem("ramzan27_views") || "0", 10) || 0) + 1;
+        shares = parseInt(localStorage.getItem("ramzan27_shares") || "0", 10) || 0;
+        localStorage.setItem("ramzan27_views", String(views));
+      } catch (e) {}
+      updateStatsUI(views, shares);
+    }
+
+    function recordShare() {
+      let views = 1;
+      let shares = 0;
+      try {
+        views = parseInt(localStorage.getItem("ramzan27_views") || "1", 10) || 1;
+        shares = (parseInt(localStorage.getItem("ramzan27_shares") || "0", 10) || 0) + 1;
+        localStorage.setItem("ramzan27_shares", String(shares));
+      } catch (e) {}
+      updateStatsUI(views, shares);
+    }
+
+    function shareWhatsApp() {
+      const days = document.getElementById("days")?.textContent || "00";
+      const text = `🌙 रमज़ान 2027 शुरू होने में सिर्फ ${days} दिन बाक़ी हैं! लाइव काउंटडाउन और सेहरी-इफ़्तार दुआ देखें:\n${getShareUrl()}`;
+      recordShare();
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      const st = document.getElementById("shareStatus");
+      if (st) st.textContent = "WhatsApp शेयर खुल गया है।";
+    }
+
+    async function copyShareLink() {
+      const shareUrl = getShareUrl();
+      recordShare();
+      const st = document.getElementById("shareStatus");
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        if (st) st.textContent = "लिंक कॉपी हो गया! अब दोस्तों को भेजें।";
+      } catch (e) {
+        if (st) st.textContent = shareUrl;
+      }
+    }
+
+    renderTimer();
+    initStats();
+    setInterval(renderTimer, 1000);
+  </script>
+</body>
+</html>
