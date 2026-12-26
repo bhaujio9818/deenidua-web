@@ -8,7 +8,7 @@
   <meta name="description" content="Deeni Dua par rozmarra ki masnoon duayein, Surah, 6 kalme, digital tasbeeh, azan, namaz timer aur Islamic content hindi mein padhein.">
   
   <!-- Powerful SEO Keywords -->
-  <meta name="keywords" content="deeni dua, islamic duayein hindi, islamic blogs in hindi, islamic articles, deeni dua blog, daily dua, surah in hindi, 6 kalma hindi, digital tasbeeh online, namaz ka tarika, islamic portal hindi, quran surah hindi, ayat ul kursi hindi, surah yaseen hindi, wuzu ka tarika, ghusl ka tarika, dua request wall, aameen for dua, islamic names in hindi, qaza namaz tracker, zakat calculator hindi, islamic quiz, ramadan duas hindi, jumma mubarak status">
+  <meta name="keywords" content="deeni dua, islamic duayein hindi, islamic blogs in hindi, islamic articles, deeni dua blog, daily dua, surah in hindi, 6 kalma hindi, digital tasbeeh online, namaz ka tarika, islamic portal hindi, quran surah hindi, ayat ul kursi hindi, surah yaseen hindi, wuzu ka tarika, ghusl ka tarika, dua request wall, aameen for dua, islamic names in hindi, qaza namaz tracker, zakat calculator hindi, islamic quiz, ramadan duas hindi, ramzan 2027 countdown, jumma mubarak status">
   <meta name="robots" content="index, follow">
   <meta name="msvalidate.01" content="5E45CA6155999C58A040B0C43BFF4E1A" />
 
@@ -61,6 +61,96 @@
       background: linear-gradient(145deg, #1e293b, #064e3b) !important;
       border-color: #34d399 !important;
     }
+
+    /* Ramzan 2027 Countdown Styles */
+    .ramzan-banner {
+      background: linear-gradient(135deg, #0b1f1a 0%, #0f5132 100%);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 20px 16px;
+      margin-bottom: 25px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 81, 50, 0.2);
+    }
+    .ramzan-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .ramzan-banner h2 {
+      margin: 4px 0 14px 0;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .ramzan-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 14px auto;
+    }
+    .ramzan-time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(252, 211, 77, 0.3);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+    .ramzan-time-box span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fcd34d;
+      line-height: 1.1;
+    }
+    .ramzan-time-box small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #d1fae5;
+    }
+    .ramzan-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .ramzan-btn {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .ramzan-btn-gold {
+      background: #fcd34d;
+      color: #0b1f1a;
+    }
+    .ramzan-btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+    .ramzan-note {
+      font-size: 0.78rem;
+      color: #d1fae5;
+      margin: 0;
+    }
+    @media (max-width: 480px) {
+      .ramzan-timer-grid {
+        gap: 6px;
+      }
+      .ramzan-time-box span {
+        font-size: 1.35rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -95,6 +185,38 @@
     <span style="background:#e8f5e9; color:#0f5132; font-size:0.8rem; font-weight:bold; padding:3px 10px; border-radius:12px;">आज की हदीस (Daily Hadith)</span>
     <p id="hadithText" style="font-size:1.05rem; margin:10px 0; line-height:1.7; color:inherit;">हदीस लोड हो रही है...</p>
     <button onclick="shareHadith()" style="background:#25D366; color:white; border:none; padding:6px 14px; border-radius:15px; font-size:0.82rem; font-weight:bold; cursor:pointer;">WhatsApp स्टेटस</button>
+  </div>
+
+  <!-- 1.5 🌙 Ramzan 2027 (Roja) Live Countdown -->
+  <div class="ramzan-banner">
+    <div class="ramzan-badge">🌙 रमज़ान 2027 काउंटडाउन</div>
+    <h2>रोज़ा आने में कितना वक़्त बाक़ी है?</h2>
+    <div class="ramzan-timer-grid" id="ramzanCountdown">
+      <div class="ramzan-time-box">
+        <span id="rDays">00</span>
+        <small>दिन</small>
+      </div>
+      <div class="ramzan-time-box">
+        <span id="rHours">00</span>
+        <small>घंटे</small>
+      </div>
+      <div class="ramzan-time-box">
+        <span id="rMinutes">00</span>
+        <small>मिनट</small>
+      </div>
+      <div class="ramzan-time-box">
+        <span id="rSeconds">00</span>
+        <small>सेकंड</small>
+      </div>
+    </div>
+    <p id="ramzanLiveMsg" style="display:none; color:#fcd34d; font-size:1.1rem; font-weight:bold; margin:12px 0;">
+      🌙 रमज़ान मुबारक 2027! अल्लाह आपके सभी रोज़े और दुआएं क़ुबूल फ़रमाए।
+    </p>
+    <div class="ramzan-links">
+      <a href="pages/ramadan-duas.html" class="ramzan-btn ramzan-btn-gold">सेहरी व इफ़्तार दुआ</a>
+      <a href="tools/zakat-calculator.html" class="ramzan-btn ramzan-btn-outline">ज़कात कैलकुलेटर</a>
+    </div>
+    <p class="ramzan-note">* अंदाज़न शुरुआत: 8 फ़रवरी 2027 (IST)। असली तारीख़ चाँद दिखने पर निर्भर करेगी।</p>
   </div>
 
   <!-- 2. ⭐ Always Visible Favorites Section -->
@@ -242,87 +364,4 @@
     "मुस्कुराना भी एक सदका है। (जामे तिर्मिज़ी)",
     "दुआ मोमिन का हथियार है। (अल-मुस्तदरक)",
     "आमाल का दारोमदार नीयतों पर है। (सहीह बुखारी)",
-    "जो अल्लाह और आखिरत के दिन पर ईमान रखता है, उसे चाहिए कि अच्छी बात कहे या खामोश रहे। (सहीह बुखारी)"
-  ];
-  const dayIndex = new Date().getDate() % hadiths.length;
-  document.getElementById('hadithText').innerText = `"${hadiths[dayIndex]}"`;
-
-  function shareHadith() {
-    const text = encodeURIComponent(document.getElementById('hadithText').innerText + "\n\nरोज़ाना हदीस और दुआएं पढ़ें: https://www.deenidua.in/");
-    window.open("https://api.whatsapp.com/send?text=" + text, '_blank');
-  }
-
-  // 3. Dark Mode Toggle
-  function toggleDarkMode() {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    document.getElementById('darkBtn').innerText = isDark ? '☀️' : '🌙';
-  }
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    document.getElementById('darkBtn').innerText = '☀️';
-  }
-
-  // 4. Favorites / Bookmarks Feature
-  function getFavs() {
-    return JSON.parse(localStorage.getItem('userFavs') || '[]');
-  }
-  function saveFavs(favs) {
-    localStorage.setItem('userFavs', JSON.stringify(favs));
-    renderFavs();
-  }
-  function toggleFav(e, title, link) {
-    e.stopPropagation();
-    let favs = getFavs();
-    const idx = favs.findIndex(f => f.link === link);
-    if (idx > -1) {
-      favs.splice(idx, 1);
-    } else {
-      favs.push({ title, link });
-    }
-    saveFavs(favs);
-  }
-  function renderFavs() {
-    const favs = getFavs();
-    const favGrid = document.getElementById('favGrid');
-    
-    document.querySelectorAll('.fav-star').forEach(star => {
-      const parentLink = star.parentElement.querySelector('a')?.getAttribute('href');
-      if (parentLink) {
-        star.classList.toggle('active', favs.some(f => f.link === parentLink));
-      }
-    });
-
-    if (favs.length === 0) {
-      if(favGrid) favGrid.innerHTML = '';
-      if(document.getElementById('emptyFavText')) document.getElementById('emptyFavText').style.display = 'block';
-    } else {
-      if(document.getElementById('emptyFavText')) document.getElementById('emptyFavText').style.display = 'none';
-      if(favGrid) {
-        favGrid.innerHTML = '';
-        favs.forEach(f => {
-          const item = document.createElement('div');
-          item.className = 'topic-card';
-          item.innerHTML = `<span class="fav-star active" onclick="toggleFav(event, '${f.title}', '${f.link}')">★</span><a href="${f.link}" style="text-decoration:none; color:inherit; display:block;"><h3>${f.title}</h3><p>⭐ पसंदीदा पेज</p></a>`;
-          favGrid.appendChild(item);
-        });
-      }
-    }
-  }
-
-  // 5. Instant Live Filter Function
-  function filterHomeCards() {
-    const query = document.getElementById('siteSearchInput').value.toLowerCase();
-    const cards = document.querySelectorAll('#mainCardsGrid .topic-card, #priorityCardsGrid .topic-card');
-    cards.forEach(card => {
-      const text = card.innerText.toLowerCase();
-      card.style.display = text.includes(query) ? '' : 'none';
-    });
-  }
-
-  window.addEventListener('DOMContentLoaded', renderFavs);
-</script>
-
-</body>
-</html>
+    "जो अल्लाह और आखिरत के दिन पर ईमान रखता है, उसे चाहिए कि अच्छी बात क
